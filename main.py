@@ -1,14 +1,12 @@
-# app/main.py
-import os
-
 from fastapi import FastAPI, Depends, HTTPException, Header
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime, timedelta, timezone
 import jwt
+import config
 
 app = FastAPI()
-SECRET_KEY = os.getenv("SECRET_KEY")
+SECRET_KEY = config.JWT_SECRET_KEY
 
 class LoginRequest(BaseModel):
     username: Optional[str] = None
